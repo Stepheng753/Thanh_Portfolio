@@ -1,0 +1,59 @@
+name: Deploy Portfolio to Flash-Server
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install and build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v2
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:github-deployer
+
+      - name: Upload build to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: flash-server
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: frontend/dist/*
+          target: /home/flash-server/Development/Thanh_Portfolio/releases/${{ github.sha }}
+          strip_components: 2
+
+      - name: Activate release
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: flash-server
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            set -e
+            cd /home/flash-server/Development/Thanh_Portfolio
+            ln -sfn releases/${{ github.sha }} current
+            echo "Pruning old releases (keeping 3)..."
+            ls -1dt releases/* | tail -n +4 | xargs -r rm -rf
+            echo "Reloading nginx..."
+            /home/flash-server/Services/Nginx/reload_nginx.sh
+            echo "SUCCESS: portfolio deployed at $(readlink current)"
