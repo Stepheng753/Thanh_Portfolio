@@ -1,0 +1,22 @@
+name: thanh
+
+services:
+  web:
+    build: .
+    container_name: thanh-web
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.thanh.rule=Host(`thanh.stepheng753.com`)
+      - traefik.http.routers.thanh.entrypoints=websecure
+      - traefik.http.services.thanh.loadbalancer.server.port=80
+    healthcheck:
+      test: ["CMD", "wget", "-qO/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      start_period: 20s
+      start_interval: 2s
+    networks: [proxy]
+
+networks:
+  proxy:
+    external: true
