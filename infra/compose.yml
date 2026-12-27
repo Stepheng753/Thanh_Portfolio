@@ -9,6 +9,7 @@ services:
     restart: unless-stopped
     labels:
       - traefik.enable=true
+      - dev.dozzle.group=web-standalone
       - traefik.http.routers.thanh.rule=Host(`thanh.stepheng753.com`)
       - traefik.http.routers.thanh.entrypoints=websecure
       - traefik.http.services.thanh.loadbalancer.server.port=80
