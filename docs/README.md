@@ -1,7 +1,10 @@
 # Documentation
 
-This directory contains documentation, design notes, and architecture guides for Thanh Vuong's personal portfolio website.
+Design notes for Thanh Vuong's portfolio.
 
-- **Design Philosophy**: Nested box architecture (Navbar -> Hero -> About -> Timeline -> Photos -> Contact -> Footer)
-- **Palette**: Warm editorial aesthetic with warm stone background, dark slate text, and rose/amber accents.
-- **Component Guidelines**: Each visual section is isolated into an independent, typed TypeScript component under `frontend/src/components/`.
+- **Layout**: a single page of stacked sections: Navbar, Hero, Education & Experience, Student Feedback, Certifications, Life Outside the Classroom, Contact, Footer.
+- **Palette**: warm off-white background (`#F7F7F4`), near-black text (`#111111`), rose accent (`#ef6f8e`), and pastel pink section fills.
+- **Type**: Playfair Display headings, Inter body text, JetBrains Mono labels.
+- **Components**: each section is a typed component under `frontend/src/components/`.
+
+Setup and operation are described in the [root README](../README.md).

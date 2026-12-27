@@ -26,3 +26,10 @@ dist-ssr
 # Windows download markers / TS build cache
 *:Zone.Identifier
 *.tsbuildinfo
+
+# Secrets: no .env files
+.env
+.env.*
+
+# Test output
+coverage

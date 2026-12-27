@@ -1,27 +1,30 @@
-# Frontend: React + Vite + Tailwind CSS v4 + TypeScript
+# Frontend
 
-The user interface for Thanh Vuong's personal portfolio.
+React 19 + TypeScript + Tailwind CSS 4, built with Vite.
 
 ## Structure
-- `src/main.tsx`: Entry mount point.
-- `src/App.tsx`: Root layout assembling each section component.
-- `src/index.css`: Core stylesheet importing Tailwind CSS v4 (`@import "tailwindcss";`).
-- `src/types.ts`: TypeScript interfaces for portfolio data.
-- `src/data/portfolioData.ts`: Content and configuration for all sections.
-- `src/components/`:
-  - `Navbar.tsx`: Sticky navigation bar with mobile support.
-  - `Hero.tsx`: Main hero section with big display title "Thanh Vuong".
-  - `About.tsx`: About section with teacher story, wedding milestone, and US move.
-  - `Testimonials.tsx`: Dual-row marquee student feedback section ("What My Students Say").
-  - `Timeline.tsx`: Life milestones from birth to graduation, wedding, and US journey.
-  - `LifeOutside.tsx`: "My Life Outside the Classroom" with travel, family, and YouTube channel.
-  - `TravelArcSection.tsx`: Interactive exploratory travel section (Cobe Globe with on-earth pins + GSAP Masonry Gallery).
-  - `GlobePolaroids.tsx`: Interactive Cobe WebGL globe with on-surface country names and drag/scroll interaction.
-  - `MasonryGallery.tsx`: High-performance GSAP-powered Masonry photo showcase with blur-to-focus.
-  - `PhotoZoomModal.tsx`: Click-to-zoom lightbox modal for enlarged travel photos.
-  - `FamilyPhotoCard.tsx`: Photo card for family memories.
-  - `YouTubeFeatureCard.tsx`: YouTube channel feature with video previews.
-  - `Photos.tsx`: 4 groups (Myself, My Family, My Friends, My Daily Life) with category filters.
-  - `PhotoModal.tsx`: Enlarged lightbox modal for photo gallery.
-  - `Contact.tsx`: Email, YouTube, TikTok channels, and message form.
-  - `Footer.tsx`: Footer with copyright and social links.
+- `src/main.tsx`: entry point; wraps the app in the error boundary.
+- `src/App.tsx`: assembles the page sections.
+- `src/index.css`: Tailwind import and shared styles.
+- `src/types.ts`: content types.
+- `src/data/portfolioData.ts`: most page content.
+- `src/components/`: one component per section or widget; reusable effects are in `components/ui/`.
+- `src/lib/utils.ts`: class name helper.
+- `src/test/`: tests and jsdom setup.
+- `public/`: favicon and photos, served as is.
+
+## Sections used by the page
+`Navbar`, `Hero`, `ui/ScrollToSeeMore`, `About`, `Testimonials`, `CertificationsAchievements`, `LifeOutside`, `Contact`, `Footer`.
+
+`LifeOutside` uses `TravelArcSection` (with `GlobePolaroids`, `MasonryGallery`, `PhotoZoomModal`), `FamilyPhotoCard`, and `PhotoModal`.
+
+These components are in the tree but not rendered by the page: `Timeline`, `Photos`, `OrbitEarth`, `ArcPicker`, `YouTubeFeatureCard`, `TravelDestinationCard`, `ui/apple-hello-effect`, `ui/spine-accordion`, `ui/stacking-cards`.
+
+## Tests
+Run `./scripts/system.sh --test` from the repo root.
+
+- `App.test.tsx`: every section renders and every in-page link has a target.
+- `interactions.test.tsx`: mobile menu, copy email, family photo filter and lightbox, error fallback.
+- `assets.test.ts`: every `/images/...` path in `portfolioData.ts` exists in `public/`.
+
+jsdom has no layout or WebGL, so visuals, animations, and the globe are not tested.

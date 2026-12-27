@@ -2,7 +2,9 @@ name: thanh
 
 services:
   web:
-    build: .
+    build:
+      context: ..
+      dockerfile: infra/web.Dockerfile
     container_name: thanh-web
     restart: unless-stopped
     labels:
